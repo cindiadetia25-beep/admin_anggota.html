@@ -2023,20 +2023,35 @@
         printWin.document.close();
     }
 
-    function printAllCardsMassal() {
+   function printAllCardsMassal() {
         if (!globalDataMaster || globalDataMaster.length === 0) {
             return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
         }
+
+        // Tampilkan pilihan ukuran kertas sebelum mencetak
+        document.getElementById("dialogTitle").innerHTML = `<i class="fas fa-print"></i> PILIH UKURAN KERTAS CETAK`;
+        document.getElementById("dialogMessage").innerText = "Pilih ukuran kertas yang terpasang di printer Anda (ukuran kartu tetap 6.5 x 10.5 cm):";
+        document.getElementById("dialogActions").innerHTML = `
+            <button class="btn btn-primary" onclick="closeModal('customDialogModal'); executePrintMassal('A4');" style="flex:1;">KERTAS A4 (6 KARTU / HALAMAN)</button>
+            <button class="btn btn-download" onclick="closeModal('customDialogModal'); executePrintMassal('F4');" style="flex:1;">KERTAS F4 (9 KARTU / HALAMAN)</button>
+            <button class="btn btn-delete" onclick="closeModal('customDialogModal');" style="flex:0.6;">BATAL</button>
+        `;
+        document.getElementById("customDialogModal").style.display = "flex";
+    }
+
+    function executePrintMassal(paperSize) {
+        const isF4 = (paperSize === 'F4');
+        const cardsPerPage = isF4 ? 9 : 6;
+        const rowsCount = isF4 ? 3 : 2;
+        const pageCssSize = isF4 ? '215mm 330mm' : '210mm 297mm';
+        const pageHeight = isF4 ? '323mm' : '288mm';
 
         let hiddenContainer = document.createElement("div");
         hiddenContainer.style.position = "absolute";
         hiddenContainer.style.left = "-9999px";
         document.body.appendChild(hiddenContainer);
 
-        // 6 Kartu per halaman (3 Kolom x 2 Baris) dengan ukuran tetap 6.5cm x 10.5cm
-        const cardsPerPage = 6;
         let pagesHTML = "";
-
         for (let i = 0; i < globalDataMaster.length; i += cardsPerPage) {
             pagesHTML += `<div class="print-page">`;
             globalDataMaster.slice(i, i + cardsPerPage).forEach((a, idxInPage) => {
@@ -2087,12 +2102,12 @@
             printWin.document.write(`<!DOCTYPE html>
             <html>
             <head>
-                <title>Cetak Massal Kartu Anggota (6.5 x 10.5 cm)</title>
+                <title>Cetak Massal ${paperSize} (${cardsPerPage} Kartu / Halaman - 6.5 x 10.5 cm)</title>
                 <link href="https://fonts.cdnfonts.com/css/american-captain" rel="stylesheet">
                 <style>
                     @page {
-                        size: portrait;
-                        margin: 4mm;
+                        size: ${pageCssSize};
+                        margin: 3mm;
                     }
                     * {
                         box-sizing: border-box;
@@ -2108,12 +2123,12 @@
                     .print-page {
                         display: grid;
                         grid-template-columns: repeat(3, 6.5cm);
-                        grid-template-rows: repeat(2, 10.5cm);
-                        gap: 4mm 3mm;
+                        grid-template-rows: repeat(${rowsCount}, 10.5cm);
+                        gap: 3mm 3mm;
                         justify-content: center;
                         align-content: center;
                         width: 100%;
-                        min-height: 280mm;
+                        height: ${pageHeight};
                         page-break-after: always;
                         break-after: page;
                     }
