@@ -59,6 +59,12 @@
         .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .aksi-group { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 6px; justify-content: center; align-items: center; }
         .aksi-group .btn { padding: 6px 10px; font-size: 0.85rem; white-space: nowrap; }
+        .checklist-container { max-height: 250px; overflow-y: auto; text-align: left; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,215,0,0.3); border-radius: 8px; padding: 10px; margin: 10px 0; }
+        .checklist-item { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; font-size: 0.95rem; }
+        .checklist-item:hover { background: rgba(255,215,0,0.1); }
+        .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer; }
+        .aksi-group { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 6px; justify-content: center; align-items: center; }
+        .aksi-group .btn { padding: 6px 10px; font-size: 0.85rem; white-space: nowrap; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 750px; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; word-break: break-word; }
         th { background: rgba(255, 215, 0, 0.2); color: #ffd700; font-size: 1.1rem; }
@@ -219,6 +225,7 @@
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <button class="btn btn-download" onclick="downloadExcelDenganKop('anggota')"><i class="fas fa-file-download"></i> DOWNLOAD EXCEL ANGGOTA</button>
+                <button class="btn btn-primary" onclick="openBulkPdfModal()"><i class="fas fa-file-pdf"></i> DOWNLOAD PDF KARTU (MASSAL)</button>
                 <button class="btn btn-primary" onclick="printAllCardsMassal()"><i class="fas fa-print"></i> CETAK SEMUA KARTU (MASSAL)</button>
                 <button class="btn btn-danger-all" onclick="confirmClearAll('anggota')"><i class="fas fa-trash-restore"></i> HAPUS SEMUA DATA ANGGOTA</button>
             </div>
@@ -324,6 +331,31 @@
          BAGIAN 7: TAB 3 - ABSENSI LATIHAN KHUSUS
          ====================================================================== -->
     <div id="tab-khusus" class="card tab-content">
+        <h2>UPLOAD DOKUMENTASI FOTO LATIHAN KHUSUS</h2>
+        <form onsubmit="submitDokumentasiFoto(event, 'khusus')" style="margin-bottom: 20px;">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>NAMA KEGIATAN LATIHAN KHUSUS</label>
+                    <input type="text" id="docKhususKegiatan" placeholder="Contoh: Latihan Lomba LKBB / Pengibaran" required>
+                </div>
+                <div class="form-group">
+                    <label>KETERANGAN TAMBAHAN</label>
+                    <input type="text" id="docKhususKet" placeholder="Contoh: Sesi Pagi / Lapangan Utama" required>
+                </div>
+                <div class="form-group">
+                    <label>PILIH FOTO DOKUMENTASI</label>
+                    <input type="file" id="docKhususFileInput" accept="image/*" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> UPLOAD DOKUMENTASI KHUSUS</button>
+        </form>
+
+        <div id="docGalleryKhusus" class="doc-grid">
+            <p style="color:#ffcc66; font-size:0.95rem;">Belum ada foto dokumentasi latihan khusus yang diunggah.</p>
+        </div>
+
+        <hr class="section-divider">
+        
         <div class="card" style="background: rgba(0,0,0,0.3); border: 1px solid #ffd700; text-align: center; margin-bottom: 20px;">
             <h3><i class="fas fa-qrcode"></i> SCAN QR CODE LATIHAN KHUSUS (INSTANT SCAN)</h3>
             <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 10px;">Isi Nama Kegiatan & Pilih Tanggal terlebih dahulu sebelum membuka kamera</p>
@@ -667,6 +699,29 @@
     </div>
 </div>
 
+<!-- 11.6 Modal Download PDF Kartu Massal (Pilih Semua / Pilih Nama) -->
+<div id="bulkPdfModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <h3><i class="fas fa-file-pdf"></i> DOWNLOAD PDF KARTU (MASSAL)</h3>
+        <hr class="section-divider">
+        <div class="form-group" style="margin-bottom: 8px;">
+            <input type="text" id="bulkPdfSearchInput" placeholder="Cari nama atau NRA anggota..." oninput="filterBulkPdfList(this.value)">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.9rem; color: #ffcc66;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="bulkPdfSelectAll" onchange="toggleSelectAllBulkPdf(this.checked)" style="width:17px; height:17px; accent-color:#ffd700;">
+                <strong>PILIH SEMUA ANGGOTA</strong>
+            </label>
+            <span id="bulkPdfSelectedCount">0 dipilih</span>
+        </div>
+        <div id="bulkPdfChecklist" class="checklist-container"></div>
+        <div class="modal-actions" style="margin-top: 15px;">
+            <button type="button" class="btn btn-primary" onclick="generateBulkCardsPdf()" style="flex: 1;"><i class="fas fa-download"></i> DOWNLOAD PDF TERPILIH</button>
+            <button type="button" class="btn btn-delete" onclick="closeModal('bulkPdfModal')" style="flex: 1;">BATAL</button>
+        </div>
+    </div>
+</div>
+    
 <!-- 11.5 Modal Custom Dialog Notifikasi & Konfirmasi -->
 <div id="customDialogModal" class="modal">
     <div class="modal-content">
@@ -1162,18 +1217,29 @@
         });
     }
 
-    async function submitDokumentasiFoto(e) {
+    // ------------------------------------------------------------------------
+    // UPLOAD & RENDER DOKUMENTASI (RUTIN & KHUSUS)
+    // ------------------------------------------------------------------------
+    async function submitDokumentasiFoto(e, kategori = 'rutin') {
         e.preventDefault();
-        const pertemuan = document.getElementById("docPertemuan").value;
-        const ket = document.getElementById("docKet").value.trim();
-        const fileInput = document.getElementById("docFileInput");
-        if (!fileInput.files || !fileInput.files[0]) return showCustomAlert("PERINGATAN", "Pilih file foto terlebih dahulu!", "fa-exclamation-circle");
+        const isKhusus = (kategori === 'khusus');
+        const pertemuan = isKhusus
+            ? document.getElementById("docKhususKegiatan").value.trim()
+            : document.getElementById("docPertemuan").value;
+        const ket = isKhusus
+            ? document.getElementById("docKhususKet").value.trim()
+            : document.getElementById("docKet").value.trim();
+        const fileInput = document.getElementById(isKhusus ? "docKhususFileInput" : "docFileInput");
+
+        if (!fileInput.files || !fileInput.files[0]) {
+            return showCustomAlert("PERINGATAN", "Pilih file foto terlebih dahulu!", "fa-exclamation-circle");
+        }
 
         showCustomAlert("UPLOADING", "Sedang memproses & mengunggah foto...", "fa-spinner fa-spin");
         try {
             const compressedBase64 = await compressImageToBase64(fileInput.files[0], 750, 0.6);
             const tanggalIndo = formatDateIndo(new Date());
-            const docObj = { id: Date.now(), pertemuan, ket, imgData: compressedBase64, tanggal: tanggalIndo };
+            const docObj = { id: Date.now(), pertemuan, ket, imgData: compressedBase64, tanggal: tanggalIndo, kategori };
             globalDokumentasi.unshift(docObj);
             renderDokumentasi();
             await sendDataToSheet({ action: "uploadDokumentasi", ...docObj });
@@ -1187,31 +1253,173 @@
     }
 
     function renderDokumentasi() {
-        const gallery = document.getElementById("docGallery");
-        if (!gallery) return;
-        gallery.innerHTML = "";
-        if (!globalDokumentasi || !globalDokumentasi.length) {
-            gallery.innerHTML = `<p style="color:#ffcc66; font-size:0.95rem;">Belum ada foto dokumentasi yang diunggah.</p>`;
-            return;
+        const galleryRutin = document.getElementById("docGallery");
+        const galleryKhusus = document.getElementById("docGalleryKhusus");
+
+        const dataRutin = (globalDokumentasi || []).filter(d => (d.kategori || 'rutin').toLowerCase() !== 'khusus');
+        const dataKhusus = (globalDokumentasi || []).filter(d => (d.kategori || '').toLowerCase() === 'khusus');
+
+        const buildCards = (list, emptyMsg) => {
+            if (!list.length) return `<p style="color:#ffcc66; font-size:0.95rem;">${emptyMsg}</p>`;
+            return list.map(item => {
+                const pert = item.pertemuan || '-';
+                const tgl = item.tanggal || '-';
+                const ket = item.ket || '-';
+                const fileName = `Dokumentasi_${pert.replace(/[^a-zA-Z0-9]/g, '_')}_${tgl.replace(/\//g, '-')}.jpg`;
+                const imgSrc = item.imgData || item.url || '';
+                return `
+                    <div class="doc-card">
+                        <a href="${imgSrc}" target="_blank"><img src="${imgSrc}" alt="Dokumentasi"></a>
+                        <div class="doc-title">${pert}</div>
+                        <div class="doc-desc">${ket}</div>
+                        <div style="color:#ffcc66; font-size:0.8rem;"><i class="fas fa-calendar-day"></i> ${tgl}</div>
+                        <div style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">
+                            <a href="${imgSrc}" download="${fileName}" class="btn btn-download" style="padding:4px 8px; font-size:0.8rem; text-decoration:none;"><i class="fas fa-download"></i> Download</a>
+                            <button class="btn btn-delete" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteDokumentasi('${item.id}')"><i class="fas fa-trash-alt"></i> Hapus</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        };
+
+        if (galleryRutin) galleryRutin.innerHTML = buildCards(dataRutin, "Belum ada foto dokumentasi latihan rutin yang diunggah.");
+        if (galleryKhusus) galleryKhusus.innerHTML = buildCards(dataKhusus, "Belum ada foto dokumentasi latihan khusus yang diunggah.");
+    }
+
+    // ------------------------------------------------------------------------
+    // DOWNLOAD PDF KARTU MASSAL (PILIH SEMUA / PILIH NAMA)
+    // ------------------------------------------------------------------------
+    function openBulkPdfModal() {
+        if (!globalDataMaster || globalDataMaster.length === 0) {
+            return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
         }
-        globalDokumentasi.forEach(item => {
-            const pert = item.pertemuan || '-';
-            const tgl = item.tanggal || '-';
-            const ket = item.ket || '-';
-            const fileName = `Dokumentasi_${pert.replace(/[^a-zA-Z0-9]/g, '_')}_${tgl.replace(/\//g, '-')}.jpg`;
-            const imgSrc = item.imgData || item.url || '';
-            gallery.innerHTML += `
-                <div class="doc-card">
-                    <a href="${imgSrc}" target="_blank"><img src="${imgSrc}" alt="Dokumentasi"></a>
-                    <div class="doc-title">${pert}</div>
-                    <div class="doc-desc">${ket}</div>
-                    <div style="color:#ffcc66; font-size:0.8rem;"><i class="fas fa-calendar-day"></i> ${tgl}</div>
-                    <div style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">
-                        <a href="${imgSrc}" download="${fileName}" class="btn btn-download" style="padding:4px 8px; font-size:0.8rem; text-decoration:none;"><i class="fas fa-download"></i> Download</a>
-                        <button class="btn btn-delete" style="padding:4px 8px; font-size:0.8rem;" onclick="deleteDokumentasi('${item.id}')"><i class="fas fa-trash-alt"></i> Hapus</button>
-                    </div>
-                </div>`;
+        const container = document.getElementById("bulkPdfChecklist");
+        document.getElementById("bulkPdfSearchInput").value = "";
+        document.getElementById("bulkPdfSelectAll").checked = true;
+
+        container.innerHTML = globalDataMaster.map((a, idx) => {
+            const nis = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim();
+            const nama = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
+            const kelas = a["KELAS"] || a["Kelas"] || "-";
+            return `
+                <label class="checklist-item" data-search="${nis.toLowerCase()} ${nama.toLowerCase()} ${kelas.toLowerCase()}">
+                    <input type="checkbox" class="bulk-pdf-checkbox" value="${idx}" checked onchange="updateBulkPdfCount()">
+                    <span><strong>[${nis}]</strong> ${nama} <small style="color:#ffcc66;">(${kelas})</small></span>
+                </label>`;
+        }).join('');
+
+        updateBulkPdfCount();
+        document.getElementById("bulkPdfModal").style.display = "flex";
+    }
+
+    function filterBulkPdfList(query) {
+        const q = query.toLowerCase().trim();
+        document.querySelectorAll("#bulkPdfChecklist .checklist-item").forEach(item => {
+            item.style.display = item.getAttribute("data-search").includes(q) ? "flex" : "none";
         });
+    }
+
+    function toggleSelectAllBulkPdf(isChecked) {
+        document.querySelectorAll("#bulkPdfChecklist .checklist-item").forEach(item => {
+            if (item.style.display !== "none") {
+                const cb = item.querySelector(".bulk-pdf-checkbox");
+                if (cb) cb.checked = isChecked;
+            }
+        });
+        updateBulkPdfCount();
+    }
+
+    function updateBulkPdfCount() {
+        const totalChecked = document.querySelectorAll(".bulk-pdf-checkbox:checked").length;
+        document.getElementById("bulkPdfSelectedCount").innerText = `${totalChecked} dipilih`;
+    }
+
+    async function generateBulkCardsPdf() {
+        const checkedBoxes = Array.from(document.querySelectorAll(".bulk-pdf-checkbox:checked"));
+        if (checkedBoxes.length === 0) {
+            return showCustomAlert("PERINGATAN", "Pilih minimal satu nama anggota terlebih dahulu!", "fa-exclamation-circle");
+        }
+
+        const selectedMembers = checkedBoxes.map(cb => globalDataMaster[parseInt(cb.value, 10)]).filter(Boolean);
+        closeModal('bulkPdfModal');
+        showCustomAlert("MEMPROSES PDF MASSAL", `Sedang merender ${selectedMembers.length} kartu anggota ke PDF...`, "fa-spinner fa-spin");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [65, 105] });
+
+        const renderHost = document.createElement("div");
+        renderHost.style.position = "fixed";
+        renderHost.style.left = "-9999px";
+        renderHost.style.top = "0";
+        document.body.appendChild(renderHost);
+
+        try {
+            for (let i = 0; i < selectedMembers.length; i++) {
+                const a = selectedMembers[i];
+                const nraText = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim() || "-";
+                const namaText = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
+                const kelas = a["KELAS"] || a["Kelas"] || "-";
+                const jabatan = a["JABATAN"] || a["Jabatan"] || "Anggota";
+                const kelasText = `${kelas} | ${jabatan}`;
+
+                // Buat QR Code HD
+                const tempQr = document.createElement("div");
+                new QRCode(tempQr, { text: nraText, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.H });
+                await new Promise(r => setTimeout(r, 80));
+                const qrCanvas = tempQr.querySelector("canvas");
+                const qrBase64 = qrCanvas ? qrCanvas.toDataURL("image/png") : "";
+
+                renderHost.innerHTML = `
+                    <div id="bulkExactTarget" style="width: 325px; height: 525px; background: #32000a; border: 3px solid #ffd700; border-radius: 14px; padding: 20px 16px; color: #fff; text-align: center; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-family: 'American Captain', 'Segoe UI', sans-serif;">
+                        <div style="width: 100%;">
+                            <img src="assets/logo-paskibra.png" crossorigin="anonymous" style="width: 55px; height: 55px; margin-bottom: 6px; object-fit: contain;">
+                            <h4 style="color: #ffd700; margin: 0; font-size: 1.25rem; letter-spacing: 1px; line-height: 1.15;">PASKIBRA MAN 6 CIAMIS</h4>
+                            <p style="font-size: 0.8rem; color: #ffcc66; margin-top: 3px; letter-spacing: 1px;">KARTU TANDA ANGGOTA</p>
+                            <div style="width: 85%; height: 1.5px; background: rgba(255, 215, 0, 0.45); margin: 8px auto 0 auto;"></div>
+                        </div>
+                        <div style="width: 100%; padding: 0 5px;">
+                            <h3 style="color: #ffffff; font-size: 1.45rem; margin: 0; text-transform: uppercase; letter-spacing: 1px; line-height: 1.15;">${namaText}</h3>
+                            <p style="color: #ffcc66; font-size: 0.95rem; margin-top: 5px; letter-spacing: 1px;">${kelasText}</p>
+                        </div>
+                        <div style="width: 100%;">
+                            <div id="bulkWhiteQrSlot" style="width: 156px; height: 156px; padding: 8px; box-sizing: border-box; background: #ffffff; border-radius: 8px; margin: 0 auto;"></div>
+                            <p style="color: #ffd700; font-size: 1.25rem; font-weight: bold; margin-top: 8px; letter-spacing: 1.5px;">${nraText}</p>
+                        </div>
+                    </div>`;
+
+                const logoImg = renderHost.querySelector("img");
+                if (logoImg && !logoImg.complete) {
+                    await new Promise(resolve => { logoImg.onload = resolve; logoImg.onerror = resolve; });
+                }
+
+                const targetEl = document.getElementById("bulkExactTarget");
+                const whiteSlot = document.getElementById("bulkWhiteQrSlot");
+                const cardRect = targetEl.getBoundingClientRect();
+                const slotRect = whiteSlot.getBoundingClientRect();
+
+                const pxToMmX = 65 / cardRect.width;
+                const pxToMmY = 105 / cardRect.height;
+                const padPx = 8;
+                const qrX = ((slotRect.left - cardRect.left) + padPx) * pxToMmX;
+                const qrY = ((slotRect.top - cardRect.top) + padPx) * pxToMmY;
+                const qrW = (slotRect.width - (padPx * 2)) * pxToMmX;
+                const qrH = (slotRect.height - (padPx * 2)) * pxToMmY;
+
+                const canvas = await html2canvas(targetEl, { scale: 3, useCORS: true, allowTaint: true, backgroundColor: "#32000a", logging: false });
+                if (i > 0) pdf.addPage([65, 105], 'portrait');
+                pdf.addImage(canvas.toDataURL("image/png"), 'PNG', 0, 0, 65, 105);
+                if (qrBase64) pdf.addImage(qrBase64, 'PNG', qrX, qrY, qrW, qrH);
+            }
+
+            const fileLabel = selectedMembers.length === globalDataMaster.length ? "Semua_Anggota" : `${selectedMembers.length}_Anggota`;
+            pdf.save(`Kartu_Paskibra_Massal_${fileLabel}.pdf`);
+            closeModal('customDialogModal');
+            showCustomAlert("BERHASIL", `${selectedMembers.length} kartu anggota berhasil didownload dalam 1 file PDF!`);
+        } catch (err) {
+            closeModal('customDialogModal');
+            showCustomAlert("GAGAL", "Terjadi kesalahan saat membuat PDF massal.", "fa-times-circle");
+        } finally {
+            if (document.body.contains(renderHost)) document.body.removeChild(renderHost);
+        }
     }
 
     function deleteDokumentasi(id) {
