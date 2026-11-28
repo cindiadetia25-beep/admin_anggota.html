@@ -2024,44 +2024,129 @@
     }
 
     function printAllCardsMassal() {
-        if (!globalDataMaster || globalDataMaster.length === 0) return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
+        if (!globalDataMaster || globalDataMaster.length === 0) {
+            return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
+        }
+
         let hiddenContainer = document.createElement("div");
         hiddenContainer.style.position = "absolute";
         hiddenContainer.style.left = "-9999px";
         document.body.appendChild(hiddenContainer);
 
+        // 6 Kartu per halaman (3 Kolom x 2 Baris) dengan ukuran tetap 6.5cm x 10.5cm
+        const cardsPerPage = 6;
         let pagesHTML = "";
-        for (let i = 0; i < globalDataMaster.length; i += 4) {
+
+        for (let i = 0; i < globalDataMaster.length; i += cardsPerPage) {
             pagesHTML += `<div class="print-page">`;
-            globalDataMaster.slice(i, i + 4).forEach((a, idxInPage) => {
+            globalDataMaster.slice(i, i + cardsPerPage).forEach((a, idxInPage) => {
                 const globalIdx = i + idxInPage;
-                let nis = a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-";
+                let nis = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim() || "-";
                 let nama = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
                 let kelas = a["KELAS"] || a["Kelas"] || "-";
                 let jabatan = a["JABATAN"] || a["Jabatan"] || "Anggota";
+
                 pagesHTML += `
-                    <div class="card-item-wrapper"><div class="card-item" style="width:6.5cm;height:10.5cm;background:#32000a;border:2px solid #ffd700;border-radius:12px;padding:14px;color:#fff;text-align:center;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:'American Captain','Segoe UI',sans-serif;">
-                        <div><img src="assets/logo-paskibra.png" style="width:46px;height:46px;margin-bottom:4px;object-fit:contain;"><h4 style="color:#ffd700;margin:0;font-size:1.05rem;">PASKIBRA MAN 6 CIAMIS</h4><p style="font-size:0.7rem;color:#ffcc66;margin-top:2px;">KARTU TANDA ANGGOTA</p></div>
-                        <div><h3 style="color:#fff;font-size:1.25rem;margin:0;text-transform:uppercase;">${nama}</h3><p style="color:#ffcc66;font-size:0.85rem;margin-top:3px;">${kelas} | ${jabatan}</p></div>
-                        <div><div id="qr_massal_${globalIdx}" style="background:#fff;padding:6px;border-radius:6px;display:inline-block;line-height:0;"></div><p style="color:#ffd700;font-size:1.05rem;font-weight:bold;margin-top:6px;">${nis}</p></div>
-                    </div></div>`;
+                    <div class="card-item">
+                        <div style="width:100%;">
+                            <img src="assets/logo-paskibra.png" style="width:48px; height:48px; margin-bottom:6px; object-fit:contain;">
+                            <h4 style="color:#ffd700; margin:0; font-size:1.05rem; letter-spacing:1px; line-height:1.1;">PASKIBRA MAN 6 CIAMIS</h4>
+                            <p style="font-size:0.7rem; color:#ffcc66; margin-top:2px; letter-spacing:1px;">KARTU TANDA ANGGOTA</p>
+                            <div style="width:80%; height:1px; background:rgba(255, 215, 0, 0.4); margin:6px auto;"></div>
+                        </div>
+                        <div style="width:100%;">
+                            <h3 style="color:#ffffff; font-size:1.25rem; margin:0; text-transform:uppercase; letter-spacing:1px; line-height:1.1;">${nama}</h3>
+                            <p style="color:#ffcc66; font-size:0.85rem; margin-top:3px; letter-spacing:1px;">${kelas} | ${jabatan}</p>
+                        </div>
+                        <div style="width:100%;">
+                            <div id="qr_massal_${globalIdx}" style="background:#ffffff; padding:6px; border-radius:6px; display:inline-block; line-height:0;"></div>
+                            <p style="color:#ffd700; font-size:1.05rem; font-weight:bold; margin-top:6px; letter-spacing:1.5px;">${nis}</p>
+                        </div>
+                    </div>`;
             });
             pagesHTML += `</div>`;
         }
+
         hiddenContainer.innerHTML = pagesHTML;
+
         globalDataMaster.forEach((a, idx) => {
-            new QRCode(document.getElementById(`qr_massal_${idx}`), { text: String(a["NRA"] || a["NIS"] || "-"), width: 110, height: 110, correctLevel: QRCode.CorrectLevel.H });
+            const nisVal = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim() || "-";
+            new QRCode(document.getElementById(`qr_massal_${idx}`), {
+                text: nisVal,
+                width: 120,
+                height: 120,
+                correctLevel: QRCode.CorrectLevel.H
+            });
         });
 
         setTimeout(() => {
             const fullContent = hiddenContainer.innerHTML;
             document.body.removeChild(hiddenContainer);
+
             const printWin = window.open('', '_blank');
-            printWin.document.write(`<!DOCTYPE html><html><head><title>Cetak Massal</title><style>@page{size:portrait;margin:1cm;}body{margin:0;padding:0;background:#fff;}.print-page{display:flex;flex-wrap:wrap;gap:1cm;justify-content:center;align-content:center;width:100%;height:25cm;page-break-after:always;box-sizing:border-box;}.print-page:last-child{page-break-after:avoid;}.card-item{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}</style></head><body onload="setTimeout(function(){window.print();window.close();},500);">${fullContent}</body></html>`);
+            printWin.document.write(`<!DOCTYPE html>
+            <html>
+            <head>
+                <title>Cetak Massal Kartu Anggota (6.5 x 10.5 cm)</title>
+                <link href="https://fonts.cdnfonts.com/css/american-captain" rel="stylesheet">
+                <style>
+                    @page {
+                        size: portrait;
+                        margin: 4mm;
+                    }
+                    * {
+                        box-sizing: border-box;
+                        -webkit-print-color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                    }
+                    body {
+                        margin: 0;
+                        padding: 0;
+                        background: #ffffff;
+                        font-family: 'American Captain', 'Segoe UI', sans-serif;
+                    }
+                    .print-page {
+                        display: grid;
+                        grid-template-columns: repeat(3, 6.5cm);
+                        grid-template-rows: repeat(2, 10.5cm);
+                        gap: 4mm 3mm;
+                        justify-content: center;
+                        align-content: center;
+                        width: 100%;
+                        min-height: 280mm;
+                        page-break-after: always;
+                        break-after: page;
+                    }
+                    .print-page:last-child {
+                        page-break-after: auto;
+                        break-after: auto;
+                    }
+                    .card-item {
+                        width: 6.5cm;
+                        height: 10.5cm;
+                        background: #32000a;
+                        border: 2px solid #ffd700;
+                        border-radius: 12px;
+                        padding: 15px;
+                        color: #ffffff;
+                        text-align: center;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: space-between;
+                        page-break-inside: avoid;
+                        break-inside: avoid;
+                    }
+                </style>
+            </head>
+            <body onload="setTimeout(function(){ window.print(); window.close(); }, 500);">
+                ${fullContent}
+            </body>
+            </html>`);
             printWin.document.close();
         }, 500);
     }
-
+    
     // ------------------------------------------------------------------------
     // 12.11 SINKRONISASI CLOUD & ANTRIAN OFFLINE OTOMATIS
     // ------------------------------------------------------------------------
