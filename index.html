@@ -63,11 +63,9 @@
         .checklist-item { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; font-size: 0.95rem; }
         .checklist-item:hover { background: rgba(255,215,0,0.1); }
         .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer; }
-        .aksi-group { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 6px; justify-content: center; align-items: center; }
-        .aksi-group .btn { padding: 6px 10px; font-size: 0.85rem; white-space: nowrap; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 750px; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; word-break: break-word; }
-        th { background: rgba(255, 215, 0, 0.2); color: #ffd700; font-size: 1.1rem; }
+        th, td { padding: 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; word-break: break-word; }
+        th { background: rgba(255, 215, 0, 0.2); color: #ffd700; font-size: 1.05rem; white-space: nowrap; }
         tr.divider-pertemuan { background-color: rgba(255, 215, 0, 0.3); border-top: 3px solid #ffd700; border-bottom: 3px solid #ffd700; }
         tr.divider-pertemuan td { color: #ffd700; font-weight: bold; font-size: 1.1rem; text-align: center; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
@@ -284,14 +282,28 @@
         <hr class="section-divider">
 
         <div class="card" style="background: rgba(0,0,0,0.3); border: 1px solid #ffd700; text-align: center; margin-bottom: 20px;">
-            <h3><i class="fas fa-qrcode"></i> SCAN QR CODE KARTU ANGGOTA (LATIHAN RUTIN)</h3>
-            <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 10px;">Pilih Pertemuan & Tanggal terlebih dahulu, lalu buka kamera untuk scan otomatis beruntun</p>
-            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
-                <button type="button" class="btn btn-primary" onclick="startQRScanner()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
-                <button type="button" class="btn btn-delete" id="btnStopScan" onclick="stopQRScanner()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
-            </div>
-            <div id="reader" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
-        </div>
+          <h3><i class="fas fa-qrcode"></i> SCAN QR CODE KARTU ANGGOTA (LATIHAN RUTIN)</h3>
+          <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 12px;">Atur Pertemuan & Tanggal sebelum membuka kamera untuk scan otomatis beruntun</p>
+          <div class="form-grid" style="max-width: 600px; margin: 0 auto 15px auto; text-align: left;">
+              <div class="form-group" style="margin-bottom: 0;">
+                  <label>PERTEMUAN LATIHAN</label>
+                  <select id="scanRutinPertemuan" onchange="document.getElementById('absensiPertemuan').value = this.value">
+                      <option value="Pertemuan 1 (Senin)">Pertemuan 1 (Senin)</option>
+                      <option value="Pertemuan 2 (Selasa)">Pertemuan 2 (Selasa)</option>
+                      <option value="Pertemuan 3 (Rabu)">Pertemuan 3 (Rabu)</option>
+                  </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                  <label>TANGGAL SCAN ABSENSI</label>
+                  <input type="date" id="scanRutinTanggal" onchange="document.getElementById('absensiTanggalInput').value = this.value">
+              </div>
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
+              <button type="button" class="btn btn-primary" onclick="startQRScanner()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
+              <button type="button" class="btn btn-delete" id="btnStopScan" onclick="stopQRScanner()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
+          </div>
+          <div id="reader" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
+      </div>
 
         <h2>INPUT ABSENSI LATIHAN RUTIN (MANUAL ADMIN)</h2>
         <form id="formAbsensi" onsubmit="submitAbsensi(event)">
@@ -357,14 +369,24 @@
         <hr class="section-divider">
         
         <div class="card" style="background: rgba(0,0,0,0.3); border: 1px solid #ffd700; text-align: center; margin-bottom: 20px;">
-            <h3><i class="fas fa-qrcode"></i> SCAN QR CODE LATIHAN KHUSUS (INSTANT SCAN)</h3>
-            <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 10px;">Isi Nama Kegiatan & Pilih Tanggal terlebih dahulu sebelum membuka kamera</p>
-            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
-                <button type="button" class="btn btn-primary" onclick="startQRScannerKhusus()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
-                <button type="button" class="btn btn-delete" id="btnStopScanKhusus" onclick="stopQRScannerKhusus()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
-            </div>
-            <div id="readerKhusus" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
-        </div>
+          <h3><i class="fas fa-qrcode"></i> SCAN QR CODE LATIHAN KHUSUS (INSTANT SCAN)</h3>
+          <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 12px;">Isi Nama Kegiatan & Pilih Tanggal terlebih dahulu sebelum membuka kamera</p>
+          <div class="form-grid" style="max-width: 600px; margin: 0 auto 15px auto; text-align: left;">
+              <div class="form-group" style="margin-bottom: 0;">
+                  <label>NAMA KEGIATAN LATIHAN KHUSUS</label>
+                  <input type="text" id="scanKhususKegiatan" placeholder="Contoh: Latihan Lomba LKBB" oninput="document.getElementById('khususKegiatan').value = this.value">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                  <label>TANGGAL SCAN LATIHAN KHUSUS</label>
+                  <input type="date" id="scanKhususTanggal" onchange="document.getElementById('khususTanggalInput').value = this.value">
+              </div>
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
+              <button type="button" class="btn btn-primary" onclick="startQRScannerKhusus()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
+              <button type="button" class="btn btn-delete" id="btnStopScanKhusus" onclick="stopQRScannerKhusus()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
+          </div>
+          <div id="readerKhusus" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
+      </div>
 
         <h2>INPUT ABSENSI LATIHAN KHUSUS (HARIAN / INSIDENTAL)</h2>
         <form id="formAbsensiKhusus" onsubmit="submitAbsensiKhusus(event)">
@@ -434,16 +456,16 @@
         <div class="table-wrapper">
             <table>
                 <thead>
-                    <tr>
-                        <th style="width:40px; text-align:center;">NO.</th>
-                        <th style="width:100px;">TANGGAL</th>
-                        <th style="width:100px;">NRA</th>
-                        <th style="min-width:160px;">NAMA LENGKAP</th>
-                        <th style="width:80px; text-align:center;">KELAS</th>
-                        <th style="min-width:150px;">PERTEMUAN</th>
-                        <th style="width:120px;">KETERANGAN</th>
-                        <th style="width:170px; text-align:center;">AKSI</th>
-                    </tr>
+                   <tr>
+                      <th style="width:50px; text-align:center;">NO.</th>
+                      <th style="width:110px;">TANGGAL</th>
+                      <th style="width:110px;">NRA</th>
+                      <th style="min-width:170px;">NAMA LENGKAP</th>
+                      <th style="width:85px; text-align:center;">KELAS</th>
+                      <th style="min-width:155px;">PERTEMUAN</th>
+                      <th style="width:120px;">KETERANGAN</th>
+                      <th style="width:170px; text-align:center;">AKSI</th>
+                  </tr>
                 </thead>
                 <tbody id="tablePreviewAbsensi">
                     <tr><td colspan="8" style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat preview rekap absensi...</td></tr>
@@ -478,15 +500,15 @@
             <table>
                 <thead>
                     <tr>
-                        <th style="width:40px; text-align:center;">NO.</th>
-                        <th style="width:100px;">TANGGAL</th>
-                        <th style="width:100px;">NRA</th>
-                        <th style="min-width:160px;">NAMA LENGKAP</th>
-                        <th style="width:80px; text-align:center;">KELAS</th>
-                        <th style="min-width:160px;">KEGIATAN</th>
-                        <th style="width:110px;">KETERANGAN</th>
-                        <th style="width:100px; text-align:center;">AKSI</th>
-                    </tr>
+                      <th style="width:50px; text-align:center;">NO.</th>
+                      <th style="width:110px;">TANGGAL</th>
+                      <th style="width:110px;">NRA</th>
+                      <th style="min-width:170px;">NAMA LENGKAP</th>
+                      <th style="width:85px; text-align:center;">KELAS</th>
+                      <th style="min-width:165px;">KEGIATAN</th>
+                      <th style="width:115px;">KETERANGAN</th>
+                      <th style="width:130px; text-align:center;">AKSI</th>
+                  </tr>
                 </thead>
                 <tbody id="tablePreviewKhusus">
                     <tr><td colspan="8" style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat preview rekap latihan khusus...</td></tr>
@@ -566,16 +588,16 @@
             <table>
                 <thead>
                     <tr>
-                        <th style="width:40px; text-align:center;">NO.</th>
-                        <th style="width:100px;">TANGGAL</th>
-                        <th style="min-width:160px;">NAMA PENDAFTAR</th>
-                        <th style="width:120px;">ALUMNI SMP/MTS</th>
-                        <th style="width:80px; text-align:center;">KELAS</th>
-                        <th style="width:100px; text-align:center;">TINGGI BADAN</th>
-                        <th style="width:100px; text-align:center;">BERAT BADAN</th>
-                        <th style="width:110px;">STATUS SELEKSI</th>
-                        <th style="width:140px; text-align:center;">AKSI</th>
-                    </tr>
+                      <th style="width:50px; text-align:center;">NO.</th>
+                      <th style="width:110px;">TANGGAL</th>
+                      <th style="min-width:170px;">NAMA PENDAFTAR</th>
+                      <th style="width:130px;">ALUMNI SMP/MTS</th>
+                      <th style="width:85px; text-align:center;">KELAS</th>
+                      <th style="width:110px; text-align:center;">TINGGI BADAN</th>
+                      <th style="width:110px; text-align:center;">BERAT BADAN</th>
+                      <th style="width:115px;">STATUS SELEKSI</th>
+                      <th style="width:170px; text-align:center;">AKSI</th>
+                  </tr>
                 </thead>
                 <tbody id="tableOR">
                     <tr><td colspan="9" style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat data pendaftar...</td></tr>
@@ -904,13 +926,14 @@
     // ------------------------------------------------------------------------
     // 12.3 AUTENTIKASI LOGIN, NAVIGASI TAB & DIALOG MODAL
     // ------------------------------------------------------------------------
-    function initDefaultDateAdmin() {
-        const today = new Date().toISOString().split('T')[0];
-        const adminDateInput = document.getElementById("absensiTanggalInput");
-        if (adminDateInput) adminDateInput.value = today;
-        const khususDateInput = document.getElementById("khususTanggalInput");
-        if (khususDateInput) khususDateInput.value = today;
-    }
+   function initDefaultDateAdmin() {
+      const today = new Date().toISOString().split('T')[0];
+      const ids = ["absensiTanggalInput", "scanRutinTanggal", "khususTanggalInput", "scanKhususTanggal"];
+      ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = today;
+      });
+  }
 
     function togglePasswordVisibility() {
         const passwordInput = document.getElementById("loginPassword");
@@ -1256,8 +1279,17 @@
         const galleryRutin = document.getElementById("docGallery");
         const galleryKhusus = document.getElementById("docGalleryKhusus");
 
-        const dataRutin = (globalDokumentasi || []).filter(d => (d.kategori || 'rutin').toLowerCase() !== 'khusus');
-        const dataKhusus = (globalDokumentasi || []).filter(d => (d.kategori || '').toLowerCase() === 'khusus');
+        const isItemKhusus = (d) => {
+            const kat = String(d.kategori || "").trim().toLowerCase();
+            if (kat === "khusus") return true;
+            if (kat === "rutin") return false;
+            // Fallback untuk data lama sebelum kolom kategori ditambahkan:
+            const pert = String(d.pertemuan || "").trim().toLowerCase();
+            return !pert.startsWith("pertemuan ");
+        };
+
+        const dataRutin = (globalDokumentasi || []).filter(d => !isItemKhusus(d));
+        const dataKhusus = (globalDokumentasi || []).filter(d => isItemKhusus(d));
 
         const buildCards = (list, emptyMsg) => {
             if (!list.length) return `<p style="color:#ffcc66; font-size:0.95rem;">${emptyMsg}</p>`;
@@ -1284,7 +1316,7 @@
         if (galleryRutin) galleryRutin.innerHTML = buildCards(dataRutin, "Belum ada foto dokumentasi latihan rutin yang diunggah.");
         if (galleryKhusus) galleryKhusus.innerHTML = buildCards(dataKhusus, "Belum ada foto dokumentasi latihan khusus yang diunggah.");
     }
-
+    
     // ------------------------------------------------------------------------
     // DOWNLOAD PDF KARTU MASSAL (PILIH SEMUA / PILIH NAMA)
     // ------------------------------------------------------------------------
@@ -1876,7 +1908,7 @@
             const filterPertemuan = document.getElementById("filterRekapPertemuan").value;
             const filterStatus = document.getElementById("filterRekapStatus").value;
             title = `REKAP ABSENSI LATIHAN RUTIN (${filterTipe.toUpperCase()} - ${filterPertemuan.toUpperCase()} - ${filterStatus.toUpperCase()})`;
-            filename = `Rekap_Absensi_Rutin_${filterTipe}_${filterPertemuan}.xlsx`;
+            filename = `Rekap_Absensi_Rutin_${filterTipe}_${filterPertemuan.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`;
             dataToExport = currentFilteredAbsensi.length ? currentFilteredAbsensi : globalAbsensi;
         } else if (tipe === 'absensiKhusus') {
             title = "REKAP ABSENSI LATIHAN KHUSUS PASKIBRA MAN 6 CIAMIS";
@@ -1891,6 +1923,65 @@
         if (!dataToExport || !dataToExport.length) {
             return showCustomAlert("INFORMASI", "Tidak ada data untuk didownload!", "fa-info-circle");
         }
+
+        // Ambil header unik dari seluruh baris & buang kolom kosong/internal
+        const headerSet = new Set();
+        dataToExport.forEach(row => {
+            Object.keys(row).forEach(k => {
+                if (k && k.trim() !== "" && k !== "imgData") headerSet.add(k);
+            });
+        });
+        const headers = Array.from(headerSet);
+
+        // Bersihkan karakter kontrol ilegal XML Excel (\x00-\x1F)
+        const sanitizeExcelCell = (val) => {
+            if (val === undefined || val === null) return "";
+            return String(val).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
+        };
+
+        const sheetRows = [
+            [sanitizeExcelCell(title)],
+            ["PASKIBRA MAN 6 CIAMIS"],
+            [`Dicetak Pada: ${formatDateIndo(new Date())}`],
+            [],
+            ["NO.", ...headers]
+        ];
+
+        dataToExport.forEach((row, idx) => {
+            const rowValues = headers.map(h => sanitizeExcelCell(row[h]));
+            sheetRows.push([idx + 1, ...rowValues]);
+        });
+
+        try {
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(sheetRows);
+            const colWidths = [{ wch: 6 }];
+            headers.forEach(h => colWidths.push({ wch: Math.max(h.length + 5, 18) }));
+            ws['!cols'] = colWidths;
+
+            XLSX.utils.book_append_sheet(wb, ws, "Laporan");
+
+            // Generate binary array & download via Blob MIME type resmi XLSX
+            const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+            const blob = new Blob([wbout], {
+                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            });
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 300);
+        } catch (err) {
+            console.error("Gagal export Excel:", err);
+            showCustomAlert("GAGAL EXPORT", "Terjadi kesalahan saat membuat file Excel.", "fa-times-circle");
+        }
+    }
 
         const headers = Object.keys(dataToExport[0]);
         const sheetRows = [
