@@ -147,7 +147,7 @@
 <div class="container">
     <header>
         <div class="version-badge">
-            <i class="fas fa-code-branch"></i> VERSI APLIKASI: v2.7 (LATIHAN RUTIN & KHUSUS + XLSX INTEGRATED)
+            <i class="fas fa-code-branch"></i> VERSI APLIKASI: v2.8 (LATIHAN RUTIN & KHUSUS + XLSX INTEGRATED)
         </div>
         <div class="header-content" style="text-align: center; width: 100%;">
             <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 8px;">
@@ -252,8 +252,8 @@
          BAGIAN 6: TAB 2 - ABSENSI LATIHAN RUTIN & DOKUMENTASI FOTO
          ====================================================================== -->
     <div id="tab-absensi" class="card tab-content">
-        <h2>UPLOAD DOKUMENTASI FOTO LATIHAN</h2>
-        <form onsubmit="submitDokumentasiFoto(event)" style="margin-bottom: 20px;">
+        <h2>UPLOAD DOKUMENTASI FOTO LATIHAN RUTIN</h2>
+        <form onsubmit="submitDokumentasiFoto(event, 'rutin')" style="margin-bottom: 20px;">
             <div class="form-grid">
                 <div class="form-group">
                     <label>PILIH PERTEMUAN LATIHAN</label>
@@ -276,34 +276,34 @@
         </form>
 
         <div id="docGallery" class="doc-grid">
-            <p style="color:#ffcc66; font-size:0.95rem;">Belum ada foto dokumentasi yang diunggah.</p>
+            <p style="color:#ffcc66; font-size:0.95rem;">Belum ada foto dokumentasi latihan rutin yang diunggah.</p>
         </div>
 
         <hr class="section-divider">
 
         <div class="card" style="background: rgba(0,0,0,0.3); border: 1px solid #ffd700; text-align: center; margin-bottom: 20px;">
-          <h3><i class="fas fa-qrcode"></i> SCAN QR CODE KARTU ANGGOTA (LATIHAN RUTIN)</h3>
-          <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 12px;">Atur Pertemuan & Tanggal sebelum membuka kamera untuk scan otomatis beruntun</p>
-          <div class="form-grid" style="max-width: 600px; margin: 0 auto 15px auto; text-align: left;">
-              <div class="form-group" style="margin-bottom: 0;">
-                  <label>PERTEMUAN LATIHAN</label>
-                  <select id="scanRutinPertemuan" onchange="document.getElementById('absensiPertemuan').value = this.value">
-                      <option value="Pertemuan 1 (Senin)">Pertemuan 1 (Senin)</option>
-                      <option value="Pertemuan 2 (Selasa)">Pertemuan 2 (Selasa)</option>
-                      <option value="Pertemuan 3 (Rabu)">Pertemuan 3 (Rabu)</option>
-                  </select>
-              </div>
-              <div class="form-group" style="margin-bottom: 0;">
-                  <label>TANGGAL SCAN ABSENSI</label>
-                  <input type="date" id="scanRutinTanggal" onchange="document.getElementById('absensiTanggalInput').value = this.value">
-              </div>
-          </div>
-          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
-              <button type="button" class="btn btn-primary" onclick="startQRScanner()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
-              <button type="button" class="btn btn-delete" id="btnStopScan" onclick="stopQRScanner()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
-          </div>
-          <div id="reader" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
-      </div>
+            <h3><i class="fas fa-qrcode"></i> SCAN QR CODE KARTU ANGGOTA (LATIHAN RUTIN)</h3>
+            <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 12px;">Atur Pertemuan & Tanggal sebelum membuka kamera untuk scan otomatis beruntun</p>
+            <div class="form-grid" style="max-width: 600px; margin: 0 auto 15px auto; text-align: left;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>PERTEMUAN LATIHAN</label>
+                    <select id="scanRutinPertemuan" onchange="document.getElementById('absensiPertemuan').value = this.value">
+                        <option value="Pertemuan 1 (Senin)">Pertemuan 1 (Senin)</option>
+                        <option value="Pertemuan 2 (Selasa)">Pertemuan 2 (Selasa)</option>
+                        <option value="Pertemuan 3 (Rabu)">Pertemuan 3 (Rabu)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>TANGGAL SCAN ABSENSI</label>
+                    <input type="date" id="scanRutinTanggal" onchange="document.getElementById('absensiTanggalInput').value = this.value">
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
+                <button type="button" class="btn btn-primary" onclick="startQRScanner()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
+                <button type="button" class="btn btn-delete" id="btnStopScan" onclick="stopQRScanner()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
+            </div>
+            <div id="reader" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
+        </div>
 
         <h2>INPUT ABSENSI LATIHAN RUTIN (MANUAL ADMIN)</h2>
         <form id="formAbsensi" onsubmit="submitAbsensi(event)">
@@ -316,7 +316,7 @@
             </div>
             <div class="form-group">
                 <label>Hari / Pertemuan Latihan Rutin</label>
-                <select id="absensiPertemuan" required>
+                <select id="absensiPertemuan" onchange="document.getElementById('scanRutinPertemuan').value = this.value" required>
                     <option value="Pertemuan 1 (Senin)">Pertemuan 1 (Senin)</option>
                     <option value="Pertemuan 2 (Selasa)">Pertemuan 2 (Selasa)</option>
                     <option value="Pertemuan 3 (Rabu)">Pertemuan 3 (Rabu)</option>
@@ -324,7 +324,7 @@
             </div>
             <div class="form-group">
                 <label>PILIH TANGGAL PRESENSI</label>
-                <input type="date" id="absensiTanggalInput" required>
+                <input type="date" id="absensiTanggalInput" onchange="document.getElementById('scanRutinTanggal').value = this.value" required>
             </div>
             <div class="form-group">
                 <label>Keterangan Kehadiran</label>
@@ -369,24 +369,24 @@
         <hr class="section-divider">
         
         <div class="card" style="background: rgba(0,0,0,0.3); border: 1px solid #ffd700; text-align: center; margin-bottom: 20px;">
-          <h3><i class="fas fa-qrcode"></i> SCAN QR CODE LATIHAN KHUSUS (INSTANT SCAN)</h3>
-          <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 12px;">Isi Nama Kegiatan & Pilih Tanggal terlebih dahulu sebelum membuka kamera</p>
-          <div class="form-grid" style="max-width: 600px; margin: 0 auto 15px auto; text-align: left;">
-              <div class="form-group" style="margin-bottom: 0;">
-                  <label>NAMA KEGIATAN LATIHAN KHUSUS</label>
-                  <input type="text" id="scanKhususKegiatan" placeholder="Contoh: Latihan Lomba LKBB" oninput="document.getElementById('khususKegiatan').value = this.value">
-              </div>
-              <div class="form-group" style="margin-bottom: 0;">
-                  <label>TANGGAL SCAN LATIHAN KHUSUS</label>
-                  <input type="date" id="scanKhususTanggal" onchange="document.getElementById('khususTanggalInput').value = this.value">
-              </div>
-          </div>
-          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
-              <button type="button" class="btn btn-primary" onclick="startQRScannerKhusus()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
-              <button type="button" class="btn btn-delete" id="btnStopScanKhusus" onclick="stopQRScannerKhusus()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
-          </div>
-          <div id="readerKhusus" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
-      </div>
+            <h3><i class="fas fa-qrcode"></i> SCAN QR CODE LATIHAN KHUSUS (INSTANT SCAN)</h3>
+            <p style="color: #ffcc66; font-size: 0.9rem; margin-bottom: 12px;">Isi Nama Kegiatan & Pilih Tanggal terlebih dahulu sebelum membuka kamera</p>
+            <div class="form-grid" style="max-width: 600px; margin: 0 auto 15px auto; text-align: left;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>NAMA KEGIATAN LATIHAN KHUSUS</label>
+                    <input type="text" id="scanKhususKegiatan" placeholder="Contoh: Latihan Lomba LKBB" oninput="document.getElementById('khususKegiatan').value = this.value">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>TANGGAL SCAN LATIHAN KHUSUS</label>
+                    <input type="date" id="scanKhususTanggal" onchange="document.getElementById('khususTanggalInput').value = this.value">
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
+                <button type="button" class="btn btn-primary" onclick="startQRScannerKhusus()"><i class="fas fa-camera"></i> BUKA KAMERA</button>
+                <button type="button" class="btn btn-delete" id="btnStopScanKhusus" onclick="stopQRScannerKhusus()" style="display: none;"><i class="fas fa-stop-circle"></i> STOP KAMERA</button>
+            </div>
+            <div id="readerKhusus" style="width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden;"></div>
+        </div>
 
         <h2>INPUT ABSENSI LATIHAN KHUSUS (HARIAN / INSIDENTAL)</h2>
         <form id="formAbsensiKhusus" onsubmit="submitAbsensiKhusus(event)">
@@ -399,11 +399,11 @@
             </div>
             <div class="form-group">
                 <label>Nama Kegiatan / Keterangan Latihan Khusus</label>
-                <input type="text" id="khususKegiatan" placeholder="Contoh: Latihan Lomba LKBB / Persiapan Upacara" required>
+                <input type="text" id="khususKegiatan" placeholder="Contoh: Latihan Lomba LKBB / Persiapan Upacara" oninput="document.getElementById('scanKhususKegiatan').value = this.value" required>
             </div>
             <div class="form-group">
                 <label>PILIH TANGGAL LATIHAN</label>
-                <input type="date" id="khususTanggalInput" required>
+                <input type="date" id="khususTanggalInput" onchange="document.getElementById('scanKhususTanggal').value = this.value" required>
             </div>
             <div class="form-group">
                 <label>Keterangan Kehadiran</label>
@@ -456,16 +456,16 @@
         <div class="table-wrapper">
             <table>
                 <thead>
-                   <tr>
-                      <th style="width:50px; text-align:center;">NO.</th>
-                      <th style="width:110px;">TANGGAL</th>
-                      <th style="width:110px;">NRA</th>
-                      <th style="min-width:170px;">NAMA LENGKAP</th>
-                      <th style="width:85px; text-align:center;">KELAS</th>
-                      <th style="min-width:155px;">PERTEMUAN</th>
-                      <th style="width:120px;">KETERANGAN</th>
-                      <th style="width:170px; text-align:center;">AKSI</th>
-                  </tr>
+                    <tr>
+                        <th style="width:50px; text-align:center;">NO.</th>
+                        <th style="width:110px;">TANGGAL</th>
+                        <th style="width:110px;">NRA</th>
+                        <th style="min-width:170px;">NAMA LENGKAP</th>
+                        <th style="width:85px; text-align:center;">KELAS</th>
+                        <th style="min-width:155px;">PERTEMUAN</th>
+                        <th style="width:120px;">KETERANGAN</th>
+                        <th style="width:170px; text-align:center;">AKSI</th>
+                    </tr>
                 </thead>
                 <tbody id="tablePreviewAbsensi">
                     <tr><td colspan="8" style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat preview rekap absensi...</td></tr>
@@ -500,15 +500,15 @@
             <table>
                 <thead>
                     <tr>
-                      <th style="width:50px; text-align:center;">NO.</th>
-                      <th style="width:110px;">TANGGAL</th>
-                      <th style="width:110px;">NRA</th>
-                      <th style="min-width:170px;">NAMA LENGKAP</th>
-                      <th style="width:85px; text-align:center;">KELAS</th>
-                      <th style="min-width:165px;">KEGIATAN</th>
-                      <th style="width:115px;">KETERANGAN</th>
-                      <th style="width:130px; text-align:center;">AKSI</th>
-                  </tr>
+                        <th style="width:50px; text-align:center;">NO.</th>
+                        <th style="width:110px;">TANGGAL</th>
+                        <th style="width:110px;">NRA</th>
+                        <th style="min-width:170px;">NAMA LENGKAP</th>
+                        <th style="width:85px; text-align:center;">KELAS</th>
+                        <th style="min-width:165px;">KEGIATAN</th>
+                        <th style="width:115px;">KETERANGAN</th>
+                        <th style="width:130px; text-align:center;">AKSI</th>
+                    </tr>
                 </thead>
                 <tbody id="tablePreviewKhusus">
                     <tr><td colspan="8" style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat preview rekap latihan khusus...</td></tr>
@@ -588,16 +588,16 @@
             <table>
                 <thead>
                     <tr>
-                      <th style="width:50px; text-align:center;">NO.</th>
-                      <th style="width:110px;">TANGGAL</th>
-                      <th style="min-width:170px;">NAMA PENDAFTAR</th>
-                      <th style="width:130px;">ALUMNI SMP/MTS</th>
-                      <th style="width:85px; text-align:center;">KELAS</th>
-                      <th style="width:110px; text-align:center;">TINGGI BADAN</th>
-                      <th style="width:110px; text-align:center;">BERAT BADAN</th>
-                      <th style="width:115px;">STATUS SELEKSI</th>
-                      <th style="width:170px; text-align:center;">AKSI</th>
-                  </tr>
+                        <th style="width:50px; text-align:center;">NO.</th>
+                        <th style="width:110px;">TANGGAL</th>
+                        <th style="min-width:170px;">NAMA PENDAFTAR</th>
+                        <th style="width:130px;">ALUMNI SMP/MTS</th>
+                        <th style="width:85px; text-align:center;">KELAS</th>
+                        <th style="width:110px; text-align:center;">TINGGI BADAN</th>
+                        <th style="width:110px; text-align:center;">BERAT BADAN</th>
+                        <th style="width:115px;">STATUS SELEKSI</th>
+                        <th style="width:170px; text-align:center;">AKSI</th>
+                    </tr>
                 </thead>
                 <tbody id="tableOR">
                     <tr><td colspan="9" style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Memuat data pendaftar...</td></tr>
@@ -782,10 +782,11 @@
     // 12.2 MODUL SCANNER QR CODE (LATIHAN RUTIN & KHUSUS)
     // ------------------------------------------------------------------------
     function startQRScanner() {
-        const pertemuan = document.getElementById("absensiPertemuan").value;
+        const pertemuan = document.getElementById("scanRutinPertemuan").value || document.getElementById("absensiPertemuan").value;
         if (!pertemuan) {
             return showCustomAlert("PERINGATAN", "Pilih Pertemuan Latihan terlebih dahulu sebelum membuka kamera!", "fa-exclamation-circle");
         }
+        document.getElementById("absensiPertemuan").value = pertemuan;
         document.getElementById("btnStopScan").style.display = "inline-flex";
         html5QrcodeScanner = new Html5Qrcode("reader");
         html5QrcodeScanner.start({ facingMode: "environment" }, { fps: 15, qrbox: { width: 250, height: 250 } }, onScanSuccessAuto)
@@ -802,10 +803,12 @@
     }
 
     function startQRScannerKhusus() {
-        const kegiatan = document.getElementById("khususKegiatan").value.trim();
+        const kegiatan = document.getElementById("scanKhususKegiatan").value.trim() || document.getElementById("khususKegiatan").value.trim();
         if (!kegiatan) {
             return showCustomAlert("PERINGATAN", "Isi Nama Kegiatan Latihan Khusus terlebih dahulu sebelum membuka kamera!", "fa-exclamation-circle");
         }
+        document.getElementById("khususKegiatan").value = kegiatan;
+        document.getElementById("scanKhususKegiatan").value = kegiatan;
         document.getElementById("btnStopScanKhusus").style.display = "inline-flex";
         html5QrcodeScannerKhusus = new Html5Qrcode("readerKhusus");
         html5QrcodeScannerKhusus.start({ facingMode: "environment" }, { fps: 15, qrbox: { width: 250, height: 250 } }, onScanSuccessKhusus)
@@ -859,9 +862,9 @@
 
         const nama = anggota["NAMA LENGKAP"] || anggota["Nama_Lengkap"] || anggota["nama"] || "-";
         const kelas = anggota["KELAS"] || anggota["Kelas"] || anggota["kelas"] || "-";
-        const pertemuan = document.getElementById("absensiPertemuan").value || "Pertemuan 1 (Senin)";
+        const pertemuan = document.getElementById("scanRutinPertemuan").value || document.getElementById("absensiPertemuan").value || "Pertemuan 1 (Senin)";
         const status = document.getElementById("absensiStatus") ? document.getElementById("absensiStatus").value : "Hadir";
-        const dateVal = document.getElementById("absensiTanggalInput").value || new Date().toISOString().split('T')[0];
+        const dateVal = document.getElementById("scanRutinTanggal").value || document.getElementById("absensiTanggalInput").value || new Date().toISOString().split('T')[0];
         const formattedDateIndo = formatDateIndo(dateVal);
 
         const isDuplicate = globalAbsensi.some(a => {
@@ -898,9 +901,9 @@
 
         const nama = anggota["NAMA LENGKAP"] || anggota["Nama_Lengkap"] || anggota["nama"] || "-";
         const kelas = anggota["KELAS"] || anggota["Kelas"] || anggota["kelas"] || "-";
-        const kegiatan = document.getElementById("khususKegiatan").value.trim();
+        const kegiatan = document.getElementById("scanKhususKegiatan").value.trim() || document.getElementById("khususKegiatan").value.trim();
         const status = document.getElementById("khususStatus").value || "Hadir";
-        const dateVal = document.getElementById("khususTanggalInput").value || new Date().toISOString().split('T')[0];
+        const dateVal = document.getElementById("scanKhususTanggal").value || document.getElementById("khususTanggalInput").value || new Date().toISOString().split('T')[0];
         const formattedDateIndo = formatDateIndo(dateVal);
 
         const isDuplicate = globalAbsensiKhusus.some(a =>
@@ -926,14 +929,14 @@
     // ------------------------------------------------------------------------
     // 12.3 AUTENTIKASI LOGIN, NAVIGASI TAB & DIALOG MODAL
     // ------------------------------------------------------------------------
-   function initDefaultDateAdmin() {
-      const today = new Date().toISOString().split('T')[0];
-      const ids = ["absensiTanggalInput", "scanRutinTanggal", "khususTanggalInput", "scanKhususTanggal"];
-      ids.forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.value = today;
-      });
-  }
+    function initDefaultDateAdmin() {
+        const today = new Date().toISOString().split('T')[0];
+        const ids = ["absensiTanggalInput", "scanRutinTanggal", "khususTanggalInput", "scanKhususTanggal"];
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = today;
+        });
+    }
 
     function togglePasswordVisibility() {
         const passwordInput = document.getElementById("loginPassword");
@@ -1119,12 +1122,12 @@
                         <td style="text-align:center;">${kelas}</td>
                         <td>${jabatan}</td>
                         <td style="text-align:center;">
-                         <div class="aksi-group">
-                             <button class="btn btn-edit" onclick="openEditModal('${nis}', '${nama.replace(/'/g, "\\'")}', '${kelas}', '${jabatan}')"><i class="fas fa-edit"></i> Edit</button>
-                             <button class="btn btn-delete" onclick="deleteAnggota('${nis}', '${nama.replace(/'/g, "\\'")}')"><i class="fas fa-trash-alt"></i> Hapus</button>
-                             <button class="btn btn-download" onclick="openCardModal('${nis}', '${nama.replace(/'/g, "\\'")}', '${kelas}', '${jabatan}')"><i class="fas fa-id-card"></i> Kartu</button>
-                         </div>
-                     </td>
+                            <div class="aksi-group">
+                                <button class="btn btn-edit" onclick="openEditModal('${nis}', '${nama.replace(/'/g, "\\'")}', '${kelas}', '${jabatan}')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete" onclick="deleteAnggota('${nis}', '${nama.replace(/'/g, "\\'")}')"><i class="fas fa-trash-alt"></i> Hapus</button>
+                                <button class="btn btn-download" onclick="openCardModal('${nis}', '${nama.replace(/'/g, "\\'")}', '${kelas}', '${jabatan}')"><i class="fas fa-id-card"></i> Kartu</button>
+                            </div>
+                        </td>
                     </tr>`;
             });
         } else {
@@ -1214,7 +1217,7 @@
     }
 
     // ------------------------------------------------------------------------
-    // 12.6 DOKUMENTASI FOTO LATIHAN
+    // 12.6 DOKUMENTASI FOTO LATIHAN (RUTIN & KHUSUS)
     // ------------------------------------------------------------------------
     function compressImageToBase64(file, maxWidth = 750, quality = 0.6) {
         return new Promise((resolve, reject) => {
@@ -1240,9 +1243,6 @@
         });
     }
 
-    // ------------------------------------------------------------------------
-    // UPLOAD & RENDER DOKUMENTASI (RUTIN & KHUSUS)
-    // ------------------------------------------------------------------------
     async function submitDokumentasiFoto(e, kategori = 'rutin') {
         e.preventDefault();
         const isKhusus = (kategori === 'khusus');
@@ -1283,7 +1283,6 @@
             const kat = String(d.kategori || "").trim().toLowerCase();
             if (kat === "khusus") return true;
             if (kat === "rutin") return false;
-            // Fallback untuk data lama sebelum kolom kategori ditambahkan:
             const pert = String(d.pertemuan || "").trim().toLowerCase();
             return !pert.startsWith("pertemuan ");
         };
@@ -1315,143 +1314,6 @@
 
         if (galleryRutin) galleryRutin.innerHTML = buildCards(dataRutin, "Belum ada foto dokumentasi latihan rutin yang diunggah.");
         if (galleryKhusus) galleryKhusus.innerHTML = buildCards(dataKhusus, "Belum ada foto dokumentasi latihan khusus yang diunggah.");
-    }
-    
-    // ------------------------------------------------------------------------
-    // DOWNLOAD PDF KARTU MASSAL (PILIH SEMUA / PILIH NAMA)
-    // ------------------------------------------------------------------------
-    function openBulkPdfModal() {
-        if (!globalDataMaster || globalDataMaster.length === 0) {
-            return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
-        }
-        const container = document.getElementById("bulkPdfChecklist");
-        document.getElementById("bulkPdfSearchInput").value = "";
-        document.getElementById("bulkPdfSelectAll").checked = true;
-
-        container.innerHTML = globalDataMaster.map((a, idx) => {
-            const nis = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim();
-            const nama = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
-            const kelas = a["KELAS"] || a["Kelas"] || "-";
-            return `
-                <label class="checklist-item" data-search="${nis.toLowerCase()} ${nama.toLowerCase()} ${kelas.toLowerCase()}">
-                    <input type="checkbox" class="bulk-pdf-checkbox" value="${idx}" checked onchange="updateBulkPdfCount()">
-                    <span><strong>[${nis}]</strong> ${nama} <small style="color:#ffcc66;">(${kelas})</small></span>
-                </label>`;
-        }).join('');
-
-        updateBulkPdfCount();
-        document.getElementById("bulkPdfModal").style.display = "flex";
-    }
-
-    function filterBulkPdfList(query) {
-        const q = query.toLowerCase().trim();
-        document.querySelectorAll("#bulkPdfChecklist .checklist-item").forEach(item => {
-            item.style.display = item.getAttribute("data-search").includes(q) ? "flex" : "none";
-        });
-    }
-
-    function toggleSelectAllBulkPdf(isChecked) {
-        document.querySelectorAll("#bulkPdfChecklist .checklist-item").forEach(item => {
-            if (item.style.display !== "none") {
-                const cb = item.querySelector(".bulk-pdf-checkbox");
-                if (cb) cb.checked = isChecked;
-            }
-        });
-        updateBulkPdfCount();
-    }
-
-    function updateBulkPdfCount() {
-        const totalChecked = document.querySelectorAll(".bulk-pdf-checkbox:checked").length;
-        document.getElementById("bulkPdfSelectedCount").innerText = `${totalChecked} dipilih`;
-    }
-
-    async function generateBulkCardsPdf() {
-        const checkedBoxes = Array.from(document.querySelectorAll(".bulk-pdf-checkbox:checked"));
-        if (checkedBoxes.length === 0) {
-            return showCustomAlert("PERINGATAN", "Pilih minimal satu nama anggota terlebih dahulu!", "fa-exclamation-circle");
-        }
-
-        const selectedMembers = checkedBoxes.map(cb => globalDataMaster[parseInt(cb.value, 10)]).filter(Boolean);
-        closeModal('bulkPdfModal');
-        showCustomAlert("MEMPROSES PDF MASSAL", `Sedang merender ${selectedMembers.length} kartu anggota ke PDF...`, "fa-spinner fa-spin");
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [65, 105] });
-
-        const renderHost = document.createElement("div");
-        renderHost.style.position = "fixed";
-        renderHost.style.left = "-9999px";
-        renderHost.style.top = "0";
-        document.body.appendChild(renderHost);
-
-        try {
-            for (let i = 0; i < selectedMembers.length; i++) {
-                const a = selectedMembers[i];
-                const nraText = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim() || "-";
-                const namaText = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
-                const kelas = a["KELAS"] || a["Kelas"] || "-";
-                const jabatan = a["JABATAN"] || a["Jabatan"] || "Anggota";
-                const kelasText = `${kelas} | ${jabatan}`;
-
-                // Buat QR Code HD
-                const tempQr = document.createElement("div");
-                new QRCode(tempQr, { text: nraText, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.H });
-                await new Promise(r => setTimeout(r, 80));
-                const qrCanvas = tempQr.querySelector("canvas");
-                const qrBase64 = qrCanvas ? qrCanvas.toDataURL("image/png") : "";
-
-                renderHost.innerHTML = `
-                    <div id="bulkExactTarget" style="width: 325px; height: 525px; background: #32000a; border: 3px solid #ffd700; border-radius: 14px; padding: 20px 16px; color: #fff; text-align: center; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-family: 'American Captain', 'Segoe UI', sans-serif;">
-                        <div style="width: 100%;">
-                            <img src="assets/logo-paskibra.png" crossorigin="anonymous" style="width: 55px; height: 55px; margin-bottom: 6px; object-fit: contain;">
-                            <h4 style="color: #ffd700; margin: 0; font-size: 1.25rem; letter-spacing: 1px; line-height: 1.15;">PASKIBRA MAN 6 CIAMIS</h4>
-                            <p style="font-size: 0.8rem; color: #ffcc66; margin-top: 3px; letter-spacing: 1px;">KARTU TANDA ANGGOTA</p>
-                            <div style="width: 85%; height: 1.5px; background: rgba(255, 215, 0, 0.45); margin: 8px auto 0 auto;"></div>
-                        </div>
-                        <div style="width: 100%; padding: 0 5px;">
-                            <h3 style="color: #ffffff; font-size: 1.45rem; margin: 0; text-transform: uppercase; letter-spacing: 1px; line-height: 1.15;">${namaText}</h3>
-                            <p style="color: #ffcc66; font-size: 0.95rem; margin-top: 5px; letter-spacing: 1px;">${kelasText}</p>
-                        </div>
-                        <div style="width: 100%;">
-                            <div id="bulkWhiteQrSlot" style="width: 156px; height: 156px; padding: 8px; box-sizing: border-box; background: #ffffff; border-radius: 8px; margin: 0 auto;"></div>
-                            <p style="color: #ffd700; font-size: 1.25rem; font-weight: bold; margin-top: 8px; letter-spacing: 1.5px;">${nraText}</p>
-                        </div>
-                    </div>`;
-
-                const logoImg = renderHost.querySelector("img");
-                if (logoImg && !logoImg.complete) {
-                    await new Promise(resolve => { logoImg.onload = resolve; logoImg.onerror = resolve; });
-                }
-
-                const targetEl = document.getElementById("bulkExactTarget");
-                const whiteSlot = document.getElementById("bulkWhiteQrSlot");
-                const cardRect = targetEl.getBoundingClientRect();
-                const slotRect = whiteSlot.getBoundingClientRect();
-
-                const pxToMmX = 65 / cardRect.width;
-                const pxToMmY = 105 / cardRect.height;
-                const padPx = 8;
-                const qrX = ((slotRect.left - cardRect.left) + padPx) * pxToMmX;
-                const qrY = ((slotRect.top - cardRect.top) + padPx) * pxToMmY;
-                const qrW = (slotRect.width - (padPx * 2)) * pxToMmX;
-                const qrH = (slotRect.height - (padPx * 2)) * pxToMmY;
-
-                const canvas = await html2canvas(targetEl, { scale: 3, useCORS: true, allowTaint: true, backgroundColor: "#32000a", logging: false });
-                if (i > 0) pdf.addPage([65, 105], 'portrait');
-                pdf.addImage(canvas.toDataURL("image/png"), 'PNG', 0, 0, 65, 105);
-                if (qrBase64) pdf.addImage(qrBase64, 'PNG', qrX, qrY, qrW, qrH);
-            }
-
-            const fileLabel = selectedMembers.length === globalDataMaster.length ? "Semua_Anggota" : `${selectedMembers.length}_Anggota`;
-            pdf.save(`Kartu_Paskibra_Massal_${fileLabel}.pdf`);
-            closeModal('customDialogModal');
-            showCustomAlert("BERHASIL", `${selectedMembers.length} kartu anggota berhasil didownload dalam 1 file PDF!`);
-        } catch (err) {
-            closeModal('customDialogModal');
-            showCustomAlert("GAGAL", "Terjadi kesalahan saat membuat PDF massal.", "fa-times-circle");
-        } finally {
-            if (document.body.contains(renderHost)) document.body.removeChild(renderHost);
-        }
     }
 
     function deleteDokumentasi(id) {
@@ -1575,11 +1437,11 @@
                         <td>${pertemuan}</td>
                         <td><strong>${keterangan}</strong></td>
                         <td style="text-align:center;">
-                         <div class="aksi-group">
-                             <button class="btn btn-edit" onclick="openEditAbsensiModal('${nama.replace(/'/g, "\\'")}', '${pertemuan}', '${keterangan}', '${rawTs}')"><i class="fas fa-edit"></i> Edit</button>
-                             <button class="btn btn-delete" onclick="deleteAbsensi('${nama.replace(/'/g, "\\'")}', '${rawTs}')"><i class="fas fa-trash-alt"></i> Hapus</button>
-                         </div>
-                     </td>
+                            <div class="aksi-group">
+                                <button class="btn btn-edit" onclick="openEditAbsensiModal('${nama.replace(/'/g, "\\'")}', '${pertemuan}', '${keterangan}', '${rawTs}')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-delete" onclick="deleteAbsensi('${nama.replace(/'/g, "\\'")}', '${rawTs}')"><i class="fas fa-trash-alt"></i> Hapus</button>
+                            </div>
+                        </td>
                     </tr>`;
             });
         });
@@ -1924,7 +1786,6 @@
             return showCustomAlert("INFORMASI", "Tidak ada data untuk didownload!", "fa-info-circle");
         }
 
-        // Ambil header unik dari seluruh baris & buang kolom kosong/internal
         const headerSet = new Set();
         dataToExport.forEach(row => {
             Object.keys(row).forEach(k => {
@@ -1933,7 +1794,6 @@
         });
         const headers = Array.from(headerSet);
 
-        // Bersihkan karakter kontrol ilegal XML Excel (\x00-\x1F)
         const sanitizeExcelCell = (val) => {
             if (val === undefined || val === null) return "";
             return String(val).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
@@ -1961,7 +1821,6 @@
 
             XLSX.utils.book_append_sheet(wb, ws, "Laporan");
 
-            // Generate binary array & download via Blob MIME type resmi XLSX
             const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
             const blob = new Blob([wbout], {
                 type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -1981,30 +1840,6 @@
             console.error("Gagal export Excel:", err);
             showCustomAlert("GAGAL EXPORT", "Terjadi kesalahan saat membuat file Excel.", "fa-times-circle");
         }
-    }
-
-        const headers = Object.keys(dataToExport[0]);
-        const sheetRows = [
-            [title],
-            ["PASKIBRA MAN 6 CIAMIS"],
-            [`Dicetak Pada: ${formatDateIndo(new Date())}`],
-            [],
-            ["NO.", ...headers]
-        ];
-
-        dataToExport.forEach((row, idx) => {
-            const rowValues = headers.map(h => (row[h] !== undefined && row[h] !== null ? String(row[h]) : ""));
-            sheetRows.push([idx + 1, ...rowValues]);
-        });
-
-        const wb = XLSX.utils.book_new();
-        const ws = XLSX.utils.aoa_to_sheet(sheetRows);
-        const colWidths = [{ wch: 6 }];
-        headers.forEach(h => colWidths.push({ wch: Math.max(h.length + 5, 18) }));
-        ws['!cols'] = colWidths;
-
-        XLSX.utils.book_append_sheet(wb, ws, "Laporan");
-        XLSX.writeFile(wb, filename);
     }
 
     // ------------------------------------------------------------------------
@@ -2114,12 +1949,147 @@
         printWin.document.close();
     }
 
-   function printAllCardsMassal() {
+    // ------------------------------------------------------------------------
+    // DOWNLOAD PDF KARTU MASSAL (PILIH SEMUA / PILIH NAMA)
+    // ------------------------------------------------------------------------
+    function openBulkPdfModal() {
+        if (!globalDataMaster || globalDataMaster.length === 0) {
+            return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
+        }
+        const container = document.getElementById("bulkPdfChecklist");
+        document.getElementById("bulkPdfSearchInput").value = "";
+        document.getElementById("bulkPdfSelectAll").checked = true;
+
+        container.innerHTML = globalDataMaster.map((a, idx) => {
+            const nis = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim();
+            const nama = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
+            const kelas = a["KELAS"] || a["Kelas"] || "-";
+            return `
+                <label class="checklist-item" data-search="${nis.toLowerCase()} ${nama.toLowerCase()} ${kelas.toLowerCase()}">
+                    <input type="checkbox" class="bulk-pdf-checkbox" value="${idx}" checked onchange="updateBulkPdfCount()">
+                    <span><strong>[${nis}]</strong> ${nama} <small style="color:#ffcc66;">(${kelas})</small></span>
+                </label>`;
+        }).join('');
+
+        updateBulkPdfCount();
+        document.getElementById("bulkPdfModal").style.display = "flex";
+    }
+
+    function filterBulkPdfList(query) {
+        const q = query.toLowerCase().trim();
+        document.querySelectorAll("#bulkPdfChecklist .checklist-item").forEach(item => {
+            item.style.display = item.getAttribute("data-search").includes(q) ? "flex" : "none";
+        });
+    }
+
+    function toggleSelectAllBulkPdf(isChecked) {
+        document.querySelectorAll("#bulkPdfChecklist .checklist-item").forEach(item => {
+            if (item.style.display !== "none") {
+                const cb = item.querySelector(".bulk-pdf-checkbox");
+                if (cb) cb.checked = isChecked;
+            }
+        });
+        updateBulkPdfCount();
+    }
+
+    function updateBulkPdfCount() {
+        const totalChecked = document.querySelectorAll(".bulk-pdf-checkbox:checked").length;
+        document.getElementById("bulkPdfSelectedCount").innerText = `${totalChecked} dipilih`;
+    }
+
+    async function generateBulkCardsPdf() {
+        const checkedBoxes = Array.from(document.querySelectorAll(".bulk-pdf-checkbox:checked"));
+        if (checkedBoxes.length === 0) {
+            return showCustomAlert("PERINGATAN", "Pilih minimal satu nama anggota terlebih dahulu!", "fa-exclamation-circle");
+        }
+
+        const selectedMembers = checkedBoxes.map(cb => globalDataMaster[parseInt(cb.value, 10)]).filter(Boolean);
+        closeModal('bulkPdfModal');
+        showCustomAlert("MEMPROSES PDF MASSAL", `Sedang merender ${selectedMembers.length} kartu anggota ke PDF...`, "fa-spinner fa-spin");
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [65, 105] });
+
+        const renderHost = document.createElement("div");
+        renderHost.style.position = "fixed";
+        renderHost.style.left = "-9999px";
+        renderHost.style.top = "0";
+        document.body.appendChild(renderHost);
+
+        try {
+            for (let i = 0; i < selectedMembers.length; i++) {
+                const a = selectedMembers[i];
+                const nraText = String(a["NRA"] || a["nra"] || a["NIS/NISN"] || a["NIS"] || "-").trim() || "-";
+                const namaText = a["NAMA LENGKAP"] || a["Nama_Lengkap"] || "-";
+                const kelas = a["KELAS"] || a["Kelas"] || "-";
+                const jabatan = a["JABATAN"] || a["Jabatan"] || "Anggota";
+                const kelasText = `${kelas} | ${jabatan}`;
+
+                const tempQr = document.createElement("div");
+                new QRCode(tempQr, { text: nraText, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.H });
+                await new Promise(r => setTimeout(r, 80));
+                const qrCanvas = tempQr.querySelector("canvas");
+                const qrBase64 = qrCanvas ? qrCanvas.toDataURL("image/png") : "";
+
+                renderHost.innerHTML = `
+                    <div id="bulkExactTarget" style="width: 325px; height: 525px; background: #32000a; border: 3px solid #ffd700; border-radius: 14px; padding: 20px 16px; color: #fff; text-align: center; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-family: 'American Captain', 'Segoe UI', sans-serif;">
+                        <div style="width: 100%;">
+                            <img src="assets/logo-paskibra.png" crossorigin="anonymous" style="width: 55px; height: 55px; margin-bottom: 6px; object-fit: contain;">
+                            <h4 style="color: #ffd700; margin: 0; font-size: 1.25rem; letter-spacing: 1px; line-height: 1.15;">PASKIBRA MAN 6 CIAMIS</h4>
+                            <p style="font-size: 0.8rem; color: #ffcc66; margin-top: 3px; letter-spacing: 1px;">KARTU TANDA ANGGOTA</p>
+                            <div style="width: 85%; height: 1.5px; background: rgba(255, 215, 0, 0.45); margin: 8px auto 0 auto;"></div>
+                        </div>
+                        <div style="width: 100%; padding: 0 5px;">
+                            <h3 style="color: #ffffff; font-size: 1.45rem; margin: 0; text-transform: uppercase; letter-spacing: 1px; line-height: 1.15;">${namaText}</h3>
+                            <p style="color: #ffcc66; font-size: 0.95rem; margin-top: 5px; letter-spacing: 1px;">${kelasText}</p>
+                        </div>
+                        <div style="width: 100%;">
+                            <div id="bulkWhiteQrSlot" style="width: 156px; height: 156px; padding: 8px; box-sizing: border-box; background: #ffffff; border-radius: 8px; margin: 0 auto;"></div>
+                            <p style="color: #ffd700; font-size: 1.25rem; font-weight: bold; margin-top: 8px; letter-spacing: 1.5px;">${nraText}</p>
+                        </div>
+                    </div>`;
+
+                const logoImg = renderHost.querySelector("img");
+                if (logoImg && !logoImg.complete) {
+                    await new Promise(resolve => { logoImg.onload = resolve; logoImg.onerror = resolve; });
+                }
+
+                const targetEl = document.getElementById("bulkExactTarget");
+                const whiteSlot = document.getElementById("bulkWhiteQrSlot");
+                const cardRect = targetEl.getBoundingClientRect();
+                const slotRect = whiteSlot.getBoundingClientRect();
+
+                const pxToMmX = 65 / cardRect.width;
+                const pxToMmY = 105 / cardRect.height;
+                const padPx = 8;
+                const qrX = ((slotRect.left - cardRect.left) + padPx) * pxToMmX;
+                const qrY = ((slotRect.top - cardRect.top) + padPx) * pxToMmY;
+                const qrW = (slotRect.width - (padPx * 2)) * pxToMmX;
+                const qrH = (slotRect.height - (padPx * 2)) * pxToMmY;
+
+                const canvas = await html2canvas(targetEl, { scale: 3, useCORS: true, allowTaint: true, backgroundColor: "#32000a", logging: false });
+                if (i > 0) pdf.addPage([65, 105], 'portrait');
+                pdf.addImage(canvas.toDataURL("image/png"), 'PNG', 0, 0, 65, 105);
+                if (qrBase64) pdf.addImage(qrBase64, 'PNG', qrX, qrY, qrW, qrH);
+            }
+
+            const fileLabel = selectedMembers.length === globalDataMaster.length ? "Semua_Anggota" : `${selectedMembers.length}_Anggota`;
+            pdf.save(`Kartu_Paskibra_Massal_${fileLabel}.pdf`);
+            closeModal('customDialogModal');
+            showCustomAlert("BERHASIL", `${selectedMembers.length} kartu anggota berhasil didownload dalam 1 file PDF!`);
+        } catch (err) {
+            closeModal('customDialogModal');
+            showCustomAlert("GAGAL", "Terjadi kesalahan saat membuat PDF massal.", "fa-times-circle");
+        } finally {
+            if (document.body.contains(renderHost)) document.body.removeChild(renderHost);
+        }
+    }
+
+    function printAllCardsMassal() {
         if (!globalDataMaster || globalDataMaster.length === 0) {
             return showCustomAlert("PERINGATAN", "Tidak ada data anggota!", "fa-exclamation-circle");
         }
 
-        // Tampilkan pilihan ukuran kertas sebelum mencetak
         document.getElementById("dialogTitle").innerHTML = `<i class="fas fa-print"></i> PILIH UKURAN KERTAS CETAK`;
         document.getElementById("dialogMessage").innerText = "Pilih ukuran kertas yang terpasang di printer Anda (ukuran kartu tetap 6.5 x 10.5 cm):";
         document.getElementById("dialogActions").innerHTML = `
